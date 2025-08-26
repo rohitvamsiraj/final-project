@@ -1,0 +1,59 @@
+{%extends 'users/userbase.html' %}
+{% load static %}
+
+{%block contents%}
+<head>
+    <meta charset="UTF-8">
+    <title>Audio Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .form-container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        .form-container h2 {
+            color: #4CAF50;
+        }
+        .form-container input[type="file"],
+        .form-container button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        .result-container {
+            margin-top: 20px;
+            font-size: 1.2em;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Upload an Audio File for Prediction</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.file }}
+        <button type="submit">Predict</button>
+    </form>
+    
+    {% if prediction_result %}
+    <div class="result-container">
+        <p>Prediction Result:</p>
+        <p>{{ prediction_result }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+
+{% endblock %}

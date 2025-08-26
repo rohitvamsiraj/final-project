@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+{% load static %}
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'font-awesome/css/font-awesome.min.css' %}">
+    <link href="https://fonts.googleapis.com/css?family=Lora:400i" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:400,600" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Crimson+Text" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{% static 'css/style.css' %}">
+    <script type="text/javascript" src="{% static 'js/script.js' %}" ></script>
+    <title>WOW - Home</title>
+</head>
+<body>
+<!-- div used to make the body blur -->
+    <div class="overlay" id="overlay" onclick="closeNav()"></div>
+
+    <section class="head index-part-1">
+        <div class="head-bar">
+            <div class="container">
+              <div class="row">
+                <div class="col-lg-6 col-xs-6 col-sm-6 col-md-6">
+                    <a href="index.html"><img class="img-responsive" src="{% static 'img/logo.png' %}"></a>
+                </div>
+                <div class="col-lg-6 col-xs-6 col-sm-6 col-md-6 text-right">
+                    <div id="mySidenav" class="sidenav text-center">
+                        <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a><br>
+                        <a href="{% url 'AdminHome' %}">AdminHome</a><hr>
+                        <a href="{% url 'RegisterUsersView' %}">view users</a><hr>
+                        <a href="{% url 'index' %}">Logout</a>              
+                    </div>
+                    <div class="main" id="main">
+                      <a href="#" onclick="openNav()">MENU &#9776;</a>
+                    </div>
+                </div>
+              </div>
+              <hr>
+          </div>
+          </div>
+          <div class="wow">
+          <div class="container">
+            <div class="row">
+               <div class="wow-logo">
+                  <img class="img-responsive img-logo" src="{% static 'img/Datapoint Records.png' %}">
+               </div> 
+               <div class="font-1 helmet text-center">
+                 <p> COMPARING AND COMBINING AUDIO PROCESSING AND DEEP LEARNING FEATURES
+FOR CLASSIFICATION OF HEARTBEAT SOUNDS </p>
+               </div>
+               {% comment %} <div class="wow-btn text-center">
+                     <a class="btn btn-default wow-button" href="#">GET WOW NOW</a>
+               </div> {% endcomment %}
+            </div>
+          </div>
+        </div>
+    </section>
+ 
+    <section class="index-part-2">
+         <div class="container">
+
+            <div class="row">
+               <div class="text-center">
+                 <h2>ABSTRACT</h2>
+               </div>
+               <hr class="hr-mid">
+               <div class="sub-text text-center">
+                     <pre class="font-1">
+                        Machine learning has been increasingly employed in healthcare. Considering the alarming number of deaths caused by cardiovascular diseases globally, tackling problems involving heart-related data is particularly important. 
+                        This paper investigates how feature engineering influences classification performance. We used a support vector machine with three different feature extraction techniques: 
+                        firstly, audio signal processing features; 
+                        secondly, deep learning features from a VGG-like architecture pre-trained on Google’s AudioSet; 
+                        lastly, concatenated deep learning features from the VGG16 and VGG19 architectures pre-trained on the ImageNet dataset. 
+                        Finally, we combined all approaches through majority voting or feature concatenation. We tested our methods on two datasets from the PASCAL Classifying Heart Sounds Challenge and compared them with previous methods in the literature. Experimental results show how audio processing and deep learning features through spectrograms might interchangeably hold the same relevant information for this application, regardless of the pre-training dataset, and how experimentation is still recommended
+                     </pre>
+               </div>
+           </div>
+            {% block contents %}
+            {% endblock %}
+            
+                </div>
+            </div>
+    </section>
+
+    <section class="index-part-3">
+        <div class="container">
+                <div class="row why-div">
+                  <div class="text-center">
+                         <h2>Information About This Project</h2>
+                  </div>
+                       <hr class="hr-mid">
+                       <div class="sub-text text-center">
+                             {% comment %} <p class="font-1">
+                                Sed varius suspendisse dictum leo ipsum amet pellentesque
+                                fusce ac hendrerit consectetur tempor lorem ipsum
+                             </p> {% endcomment %}
+                       </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-9 col-sm-12 col-md-9 col-xs-12">
+                     <div class="holder-para">
+                      <h3>Dataset</h3>
+                      <hr class="hr-short">
+                      <p class="font-2">
+                            The study utilizes two datasets from the PASCAL Classifying Heart Sounds Challenge, each presenting unique characteristics and challenges. Dataset A consists of 176 audio recordings crowd-sourced through the iStethoscope Pro iPhone application. These recordings have a sampling frequency of 44.1 kHz and are categorized into five classes: normal, murmur, extra heart sound, artifact, and unlabeled. Dataset B includes 656 recordings obtained from the DigiScope Collector, used in a maternal and fetal cardiology unit. These recordings are sampled at 4 kHz and classified into normal, murmur, extrasystole, and unlabeled categories. Both datasets exhibit real-world challenges such as varying levels of background noise and differences in recording devices, making them well-suited for testing the robustness of feature extraction and classification techniques.
+                     </div>
+                    </div>
+                    <div class="col-lg-3 col-xs-12 col-sm-12 col-md-3">
+                            <div class="holder-img">
+                              <img class="round-img img-responsive center-block" src="{% static 'img/2.jpg' %}">
+                            </div>
+                    </div>
+                </div>
+
+                <hr class="line-full">
+                
+                <div class="row"> 
+                    <div class="col-lg-9 col-xs-12 col-sm-12 col-md-9 col-md-push-3">
+                     <div class="holder-para">
+                      <h3>Audio Signal Processing Features Extraction</h3>
+                      <hr class="hr-short">
+                      <p class="font-2">
+                        This module focuses on extracting classical audio processing features to represent heartbeat sounds effectively. The key features include Mel-frequency Cepstral Coefficients (MFCCs), which capture the short-term power spectrum; Zero-Crossings, which count the number of times the audio signal crosses the horizontal axis; Spectral Centroid, which indicates the "center of mass" of the spectrum; Roll-off Frequency, measuring the frequency below which a certain percentage of the total spectral energy is contained; and Chromagram, representing the pitch content. Using tools like Librosa, these features are aggregated, such as by summing or averaging, to form a concise feature vector that serves as input for classification models.
+                      </p>
+                     </div>
+                    </div>
+                    <div class="col-lg-3 col-xs-12 col-sm-12 col-md-3 col-md-pull-9">
+                            <div class="holder-img">
+                              <img class="round-img img-responsive center-block" src="{% static 'img/3.jpg' %}">
+                            </div>
+                    </div> 
+                </div>
+
+                <hr class="line-full">
+                
+                <div class="row">
+                    <div class="col-lg-9 col-xs-12 col-sm-12 col-md-9">
+                     <div class="holder-para">
+                      <h3>Classification Using Support Vector Machines (SVM)</h3>
+                      <hr class="hr-short">
+                      <p class="font-2">
+                            The classification module employs Support Vector Machines (SVM) to categorize heartbeat sounds into predefined classes. SVM is selected for its robustness and ability to perform well with limited training data and high-dimensional input. It uses the features extracted from either the audio signal processing module or the deep learning module. Hyperparameters such as the kernel type (linear or RBF), regularization parameter (C), and gamma are tuned heuristically to optimize performance. The implementation is carried out using Scikit-learn, ensuring flexibility and ease of model optimization.
+                      </p>
+                     </div>
+                    </div>
+                    <div class="col-lg-3 col-xs-12 col-sm-12 col-md-3">
+                            <div class="holder-img">
+                              <img class="round-img img-responsive center-block" src="{% static 'img/2.jpg' %}">
+                            </div>
+                    </div>
+                </div>
+        </div>
+    </section>
+                
+    {% comment %} <section class="index-part-4">
+         <div class="container">
+                
+                <div class="row">
+                       <div class="text-center">
+                         <h2>Step in wow</h2>
+                       </div>
+                       <hr class="hr-mid">
+                       <div class="sub-text text-center">
+                             <p class="font-1">
+                                Sed varius suspendisse dictum leo ipsum amet pellentesque
+                                fusce ac hendrerit consectetur tempor lorem ipsum
+                             </p>
+                       </div>
+                </div>
+
+                <div class="row text-center">
+                     <a class="btn btn-default wow-button" href="#">BUY WOW NOW</a>
+                </div>
+          </div>
+    </section> {% endcomment %}
+
+    {% comment %} <section class="social">
+      <ul>
+        <li><a href="#" class="fa fa-pinterest fa-2x" aria-hidden="true"></a></li>
+        <li><a href="#" class="fa fa-twitter fa-2x" aria-hidden="true"></a></li>
+        <li><a href="#" class="fa fa-linkedin fa-2x" aria-hidden="true"></a></li>
+        <li><a href="#" class="fa fa-stumbleupon fa-2x" aria-hidden="true"></a></li>  
+      </ul>
+    </section> {% endcomment %}
+
+    {% comment %} <section class="footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5">
+            <div class="footer-p1">
+                    <p class="font-2">Copy right 2016 by wow technology</p>
+            </div>
+          </div>
+          <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+            <img class="img-responsive foot-img" src="{% static 'img/footer-logo.png' %}  ">
+          </div>
+          <div class="col-lg-5 col-md-5 col-sm-5 col-xs-5">
+            <div class="footer-p2" >
+                     <p class="font-2">Made with  <i class="fa fa-heart" aria-hidden="true" ></i> by <a href="https://themewagon.com/themes/" target="_blank">themewagon</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+</body>
+</html> {% endcomment %}
+
+

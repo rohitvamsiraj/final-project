@@ -1,0 +1,92 @@
+{%extends 'base.html'%}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #2C3E50;
+            height: 100vh;
+            margin: 0;
+        }
+        .admin-login-card {
+            background-color: #fff;
+            width: 350px;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        .admin-login-card h2 {
+            margin-bottom: 20px;
+            color: #2C3E50;
+        }
+        .admin-login-card input[type="text"],
+        .admin-login-card input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            transition: border 0.3s;
+        }
+        .admin-login-card input[type="text"]:focus,
+        .admin-login-card input[type="password"]:focus {
+            border-color: #2C3E50;
+            outline: none;
+        }
+        .admin-login-card button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2C3E50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .admin-login-card button:hover {
+            background-color: #1A252F;
+        }
+        .error {
+            color: red;
+            font-size: 0.85em;
+            display: block;
+            margin-top: -8px;
+        }
+    </style>
+</head>
+{%load static%}
+{%block contents%}
+<body>
+    <div class="admin-login-card">
+        <h2>Admin Login</h2>
+        <form action="{%url 'AdminLoginCheck'%}" method="post">
+            {% csrf_token %}
+            
+            <!-- Username Field -->
+            <input type="text" name="loginid" placeholder="Admin Username" required>
+            {% for error in form.loginid.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+
+            <!-- Password Field -->
+            <input type="password" name="pswd" placeholder="Password" required>
+            {% for error in form.pswd.errors %}
+                <span class="error">{{ error }}</span>
+            {% endfor %}
+
+            <!-- Submit Button -->
+            <button type="submit">Login</button>
+        </form>
+    </div>
+</body>
+{% endblock %}

@@ -1,0 +1,79 @@
+{%extends 'users/userbase.html' %}
+{% load static %}
+
+{%block contents%}
+<!-- templates/train_results.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classification Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .report-table th, .report-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        .report-table th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .metric-label {
+            font-weight: bold;
+            background-color: #f2f2f2;
+        }
+        .accuracy {
+            margin-top: 20px;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Model Performance</h1>
+
+<div class="accuracy">
+    <strong>Accuracy:</strong> {{ accuracy|floatformat:2 }}
+</div>
+
+<table class="report-table">
+    <thead>
+        <tr>
+            <th>Class</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>F1-Score</th>
+            <th>Support</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for label, metrics in report.items %}
+            {% if label != 'accuracy' %}
+                <tr>
+                    <td class="metric-label">{{ label }}</td>
+                    <td>{{ metrics.precision|floatformat:2 }}</td>
+                    <td>{{ metrics.recall|floatformat:2 }}</td>
+                    <td>{{ metrics.f1_score|floatformat:2 }}</td>
+                    <td>{{ metrics.support }}</td>
+                </tr>
+            {% endif %}
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>
+
+
+
+{% endblock %}
